@@ -2,7 +2,7 @@
 
 **Moving an open cup of water with a robot arm, fast, without spilling a drop.**
 
-A 5+1-axis arm (turret, shoulder, elbow, 2-axis gimbal, linear rail) carries an open cup of water from a pick pose to a place pose. Three techniques are combined so the liquid barely moves: jerk-limited S-curve trajectories, a **ZVD input shaper** tuned to the slosh frequency, and **active gimbal tilt** that leans the cup into the acceleration the way a waiter tilts a tray. Everything is derived from first principles, simulated in MATLAB, and executed on a Kinetix 6000 servo rack.
+A 5+1-axis arm (turret, shoulder, elbow, 2-axis gimbal, linear rail) carries an open cup of water from a pick pose to a place pose. Three techniques are combined so the liquid barely moves: jerk-limited S-curve trajectories, a **ZVD input shaper** tuned to the slosh frequency, and **active gimbal tilt** that leans the cup into the acceleration the way a waiter tilts a tray. Everything is derived from first principles, simulated in MATLAB, and [run on a Kinetix 6000 servo rack](#on-hardware-kinetix-6000).
 
 <p align="center">
   <img src="media/slosh.gif" alt="Side-by-side animation: trapezoidal, S-curve and optimised moves with the liquid surface in each cup" width="100%">
@@ -49,6 +49,20 @@ The lower plot explains why it works: what stays sloshing after the stop is the 
 <img src="docs/fig/tilt.png" alt="Gimbal tilt and fill-level robustness">
 
 </details>
+
+---
+
+## On hardware: Kinetix 6000
+
+The same waypoint routines, GUI and servo setpoints that drive the simulation also drive a Rockwell **Kinetix 6000** servo rack. In the clip below, the *Anti-slosh arm – LAB* panel runs the **Transport A → B** routine. The live 3-D view and slosh gauge update from the servo feedback, and the camera inset shows the six servo shafts (one per axis, numbered 1–6) following the commanded trajectory.
+
+<p align="center">
+  <a href="media/kinetix_run.mp4">
+    <img src="media/kinetix_demo.gif" alt="Lab run: control GUI on the left, live camera of the six Kinetix servo shafts in the top right" width="100%">
+  </a>
+</p>
+
+<p align="center"><em>16 s excerpt. <a href="media/kinetix_run.mp4">Full 1:45 lab recording (MP4)</a>.</em></p>
 
 ---
 
@@ -103,7 +117,7 @@ The lower plot explains why it works: what stays sloshing after the stop is the 
 ├── docs/
 │   ├── slosh_derivation_notes.pdf   first-principles derivation of the slosh model
 │   └── fig/                         result figures (PDF + PNG)
-└── media/                     animation (slosh.gif) and video (robot.mp4)
+└── media/                     simulation animation and video, Kinetix lab recording
 ```
 
 ---
